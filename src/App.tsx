@@ -54,15 +54,19 @@ function RouteSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
       <section className="surface-hero p-6 md:p-7">
-        <div className="h-4 w-28 rounded-full bg-ink-200" />
-        <div className="mt-4 h-10 max-w-[380px] rounded-[18px] bg-ink-200" />
-        <div className="mt-3 h-4 max-w-[620px] rounded-full bg-ink-100" />
+        <div className="h-4 w-28 rounded-full" style={{ background: 'var(--muted)' }} />
+        <div className="mt-4 h-10 max-w-[380px] rounded-[18px] animate-shimmer" style={{ background: 'var(--muted)' }} />
+        <div className="mt-3 h-4 max-w-[620px] rounded-full" style={{ background: 'var(--muted)' }} />
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {[0, 1, 2].map((item) => (
-            <div className="rounded-[24px] border border-ink-200/70 bg-white/75 p-4" key={item}>
-              <div className="h-4 w-24 rounded-full bg-ink-100" />
-              <div className="mt-3 h-7 w-40 rounded-[14px] bg-ink-200" />
-              <div className="mt-3 h-4 w-full rounded-full bg-ink-100" />
+            <div 
+              className="rounded-[24px] p-4 transition-theme" 
+              key={item}
+              style={{ background: 'var(--muted)', border: '1px solid var(--border)' }}
+            >
+              <div className="h-4 w-24 rounded-full" style={{ background: 'var(--border)' }} />
+              <div className="mt-3 h-7 w-40 rounded-[14px] animate-shimmer" style={{ background: 'var(--border)' }} />
+              <div className="mt-3 h-4 w-full rounded-full" style={{ background: 'var(--border)' }} />
             </div>
           ))}
         </div>
@@ -70,14 +74,18 @@ function RouteSkeleton() {
 
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_360px]">
         <div className="surface p-6 md:p-7">
-          <div className="h-4 w-28 rounded-full bg-ink-100" />
+          <div className="h-4 w-28 rounded-full" style={{ background: 'var(--muted)' }} />
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {[0, 1, 2].map((item) => (
-              <div className="rounded-[22px] border border-ink-200/70 bg-ink-50/75 p-5" key={item}>
-                <div className="h-4 w-24 rounded-full bg-ink-100" />
-                <div className="mt-4 h-7 w-44 rounded-[14px] bg-ink-200" />
-                <div className="mt-4 h-4 w-full rounded-full bg-ink-100" />
-                <div className="mt-2 h-4 w-5/6 rounded-full bg-ink-100" />
+              <div 
+                className="rounded-[22px] p-5 transition-theme" 
+                key={item}
+                style={{ background: 'var(--muted)', border: '1px solid var(--border)' }}
+              >
+                <div className="h-4 w-24 rounded-full" style={{ background: 'var(--border)' }} />
+                <div className="mt-4 h-7 w-44 rounded-[14px] animate-shimmer" style={{ background: 'var(--border)' }} />
+                <div className="mt-4 h-4 w-full rounded-full" style={{ background: 'var(--border)' }} />
+                <div className="mt-2 h-4 w-5/6 rounded-full" style={{ background: 'var(--border)' }} />
               </div>
             ))}
           </div>
@@ -85,12 +93,12 @@ function RouteSkeleton() {
         <div className="space-y-6">
           {[0, 1].map((item) => (
             <div className="surface p-6" key={item}>
-              <div className="h-4 w-24 rounded-full bg-ink-100" />
-              <div className="mt-4 h-8 w-40 rounded-[14px] bg-ink-200" />
+              <div className="h-4 w-24 rounded-full" style={{ background: 'var(--muted)' }} />
+              <div className="mt-4 h-8 w-40 rounded-[14px] animate-shimmer" style={{ background: 'var(--muted)' }} />
               <div className="mt-4 space-y-3">
-                <div className="h-4 w-full rounded-full bg-ink-100" />
-                <div className="h-4 w-4/5 rounded-full bg-ink-100" />
-                <div className="h-4 w-2/3 rounded-full bg-ink-100" />
+                <div className="h-4 w-full rounded-full" style={{ background: 'var(--border)' }} />
+                <div className="h-4 w-4/5 rounded-full" style={{ background: 'var(--border)' }} />
+                <div className="h-4 w-2/3 rounded-full" style={{ background: 'var(--border)' }} />
               </div>
             </div>
           ))}
