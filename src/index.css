@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", sans-serif;
+
+  --color-ink-950: #0f172a;
+  --color-ink-900: #1e293b;
+  --color-ink-800: #334155;
+  --color-ink-700: #475569;
+  --color-ink-600: #64748b;
+  --color-ink-500: #94a3b8;
+  --color-ink-400: #cbd5e1;
+  --color-ink-300: #e2e8f0;
+  --color-ink-200: #edf2f7;
+  --color-ink-100: #f8fafc;
+  --color-ink-50: #fbfcfe;
+
+  --color-accent-800: #0f766e;
+  --color-accent-700: #0f8a81;
+  --color-accent-600: #14a39a;
+  --color-accent-500: #2bb5ac;
+  --color-accent-300: #b8ece7;
+  --color-accent-100: #e7f7f5;
+
+  --color-amber-600: #8d6b40;
+  --color-amber-100: #efe8dc;
+  --color-rose-600: #9f403d;
+  --color-rose-100: #f6e8e6;
+  --color-violet-600: #5f7090;
+  --color-violet-100: #d8e3fa;
+}
+
+:root {
+  color: var(--color-ink-950);
+  background: #fbfcfe;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(77, 99, 95, 0.18);
+}
+
+@layer base {
+  body {
+    @apply text-ink-950;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl bg-white ring-1 ring-ink-300/80 shadow-[0_10px_24px_rgba(15,23,42,0.04)];
+  }
+
+  .surface-hero {
+    @apply rounded-3xl bg-[linear-gradient(180deg,rgba(255,255,255,1),rgba(248,250,252,1))] ring-1 ring-ink-300/85 shadow-[0_16px_40px_rgba(15,23,42,0.06)];
+  }
+
+  .surface-working {
+    @apply rounded-2xl bg-white ring-1 ring-ink-300/75 shadow-[0_12px_28px_rgba(15,23,42,0.05)];
+  }
+
+  .surface-support {
+    @apply rounded-2xl bg-ink-100/85 ring-1 ring-ink-300/85 shadow-none;
+  }
+
+  .surface-caution {
+    @apply rounded-2xl bg-amber-100/80 ring-1 ring-amber-600/15 shadow-none;
+  }
+
+  .surface-subtle {
+    @apply rounded-xl bg-ink-100;
+  }
+
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-600;
+  }
+
+  .page-title {
+    @apply font-display text-[30px] font-extrabold tracking-[-0.05em] text-ink-950 md:text-[40px];
+  }
+
+  .metric-value {
+    @apply font-display text-[32px] font-extrabold tracking-[-0.05em] text-accent-800;
+  }
+
+  .eyebrow-copy {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500;
+  }
+
+  .hairline {
+    @apply border-t border-ink-400/15;
+  }
+
+  .data-table-row {
+    @apply grid items-center gap-4 px-5 py-4 transition-[background-color,box-shadow,transform] hover:bg-ink-100/90;
+  }
+
+  .mobile-safe-bottom {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-floating-action {
+    @apply fixed bottom-[4.9rem] left-4 right-4 z-30 rounded-[22px] border border-ink-200/80 bg-white/96 p-4 shadow-[0_18px_40px_rgba(24,34,48,0.14)] backdrop-blur md:hidden;
+  }
+
+  .mobile-topbar {
+    @apply sticky top-0 z-40 flex items-center justify-between bg-ink-100 px-4 py-4 md:hidden;
+  }
+
+  .desktop-shell {
+    @apply hidden min-h-screen md:grid md:grid-cols-[272px_minmax(0,1fr)];
+  }
+
+  .executive-shell {
+    @apply min-h-screen bg-ink-100 text-ink-950;
+  }
+
+  .executive-sidebar {
+    @apply flex min-h-screen flex-col border-r border-ink-300/75 bg-white px-5 py-5;
+  }
+
+  .executive-brand {
+    @apply font-display text-[24px] font-extrabold tracking-[-0.05em] text-ink-950;
+  }
+
+  .executive-tier {
+    @apply mt-1 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500;
+  }
+
+  .executive-nav-item {
+    @apply relative flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[14px] font-medium text-ink-700 transition-all hover:bg-ink-100 hover:text-ink-950;
+  }
+
+  .executive-nav-item-active {
+    @apply bg-ink-100 text-ink-950 shadow-[inset_0_0_0_1px_rgba(226,232,240,1)];
+  }
+
+  .executive-nav-item-active::after {
+    content: "";
+    @apply absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full bg-accent-800;
+  }
+
+  .executive-topbar {
+    @apply sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-ink-300/80 bg-white/95 px-8 backdrop-blur;
+  }
+
+  .executive-search {
+    @apply relative flex h-[46px] items-center rounded-xl border border-ink-300 bg-ink-100 px-4 shadow-none;
+  }
+
+  .executive-search input {
+    @apply h-full w-full border-none bg-transparent p-0 text-[15px] text-ink-800 outline-none placeholder:text-[#93a0b4];
+  }
+
+  .executive-avatar {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink-300 bg-white font-display text-sm font-bold uppercase text-ink-950 shadow-none;
+  }
+
+  .executive-panel {
+    @apply rounded-3xl border border-ink-300 bg-white shadow-[0_14px_36px_rgba(15,23,42,0.06)];
+  }
+
+  .executive-muted-panel {
+    @apply rounded-3xl border border-ink-300 bg-ink-100;
+  }
+
+  .executive-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7f92ab];
+  }
+
+  .executive-title {
+    @apply font-display text-[34px] font-extrabold tracking-[-0.06em] text-[#0a2627] xl:text-[42px];
+  }
+
+  .executive-subtitle {
+    @apply text-[15px] leading-8 text-[#566479];
+  }
+
+  .page-strip {
+    @apply mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between;
+  }
+
+  .page-strip-hero {
+    @apply max-w-4xl space-y-3;
+  }
+
+  .page-grid {
+    @apply grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px];
+  }
+
+  .page-main {
+    @apply space-y-6;
+  }
+
+  .page-rail {
+    @apply space-y-5;
+  }
+
+  .quiet-card {
+    @apply rounded-2xl border border-ink-300/80 bg-ink-100/80 px-5 py-5 shadow-none;
+  }
+
+  .support-card {
+    @apply rounded-2xl border border-ink-300/80 bg-white px-5 py-5 shadow-[0_8px_20px_rgba(15,23,42,0.04)];
+  }
+
+  .hero-card {
+    @apply rounded-3xl border border-ink-300/80 bg-white px-6 py-6 shadow-[0_16px_36px_rgba(15,23,42,0.05)] md:px-7 md:py-7;
+  }
+
+  .context-strip {
+    @apply rounded-2xl border border-ink-300/80 bg-white px-5 py-4;
+  }
+
+  .stage-matrix-card {
+    @apply rounded-2xl border border-ink-300/80 bg-ink-100/75 px-4 py-4;
+  }
+}
